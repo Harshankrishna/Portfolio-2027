@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" type="image/x-icon" href="assets/favicon.svg">
+    <title>Harshan - About</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+      <!-- Phosphor Icons (for social links) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>   
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"DM Sans"', 'sans-serif'],
+                        serif: ['"Libre Baskerville"', 'serif'],
+                    },
+                    colors: {
+                        primary: '#001666',
+                        dark: '#050505',
+                        light: '#F8F6F3',
+                        lavender: '#E2E1FC'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Smooth interactions */
+        html { scroll-behavior: smooth; }
+        .accordion-content {
+            transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        .accordion-content.open {
+            max-height: 500px;
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-white text-dark font-sans antialiased selection:bg-black selection:text-white">
+
+       <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-100 transition-transform duration-300">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 py-4 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="index.html" class="flex items-center gap-2 group font-display font-medium text-[20px] text-black transition-colors">HARSHAN
+                <!-- <div class="w-10 h-10 overflow-hidden rounded-lg group-hover:scale-105 transition-transform">
+                    <img src="https://framerusercontent.com/images/6i3DbwIDof6Tax3uV7v9RHzRtk187f.png" alt="Logo" class="w-full h-full object-cover">
+                </div> -->
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-8 bg-gray-50/50 px-8 py-3 rounded-full border border-gray-100">
+                <a href="works.html" class="font-display font-medium text-[15px] text-gray-500 hover:text-black transition-colors">Work</a>
+                <a href="Showcase.html" class="font-display font-medium text-[15px] text-gray-500 hover:text-black transition-colors">Showcase</a>
+                <a href="about.html" class="font-display font-medium text-[15px] text-black transition-colors">About</a>
+            </div>
+
+            <!-- Resume Button -->
+            <div class="hidden md:flex flex items-center gap-2 bg-black text-white px-6 py-3 rounded-full font-medium shadow-sm hover:shadow-md transition-transform duration-300 hover:scale-105">
+                <a target="_blank" href="https://drive.google.com/file/d/1on3OLQ4aMNXWcjQmrOX0iL9vAecIQjEW/view">
+                    Resume
+                    <i class="ph ph-arrow-up-right"></i>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="md:hidden text-2xl text-gray-800" id="mobile-menu-btn">
+                <i class="ph ph-list"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-white border-t border-gray-100 px-6 py-4 flex-col gap-4 absolute w-full shadow-xl" id="mobile-menu">
+            <a href="works.html" class="font-display font-medium text-lg">Work</a>
+            <a href="Showcase.html" class="font-display font-medium text-lg text-gray-600">Showcase</a>
+            <a href="about.html" class="font-display font-medium text-lg text-gray-600">About</a>
+            <a target="_blank" href="https://drive.google.com/file/d/1on3OLQ4aMNXWcjQmrOX0iL9vAecIQjEW/view" class="font-medium text-blue-600 mt-2">View Resume <i class="ph ph-arrow-up-right"></i></a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="max-w-screen-xl mx-auto px-6 md:px-12 pt-32 pb-12 md:pt-40 md:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 items-center">
+        <!-- Text Content -->
+        <div class="lg:col-span-7 flex flex-col gap-8">
+            <h3 class="font-serif italic text-2xl md:text-3xl text-primary">So who am I?</h3>
+            <h1 class="text-4xl md:text-5xl lg:text-5xl font-medium leading-[1.15] tracking-tight">
+                A product designer who transforms complex ideas into simple, intuitive digital experiences
+            </h1>
+            <p class="text-gray-600 text-lg md:text-xl leading-relaxed max-w-2xl">
+                With 5+ years of experience, I design scalable products across AI, SaaS, and Fintech—focusing on usability, clarity, and real-world impact.
+            </p>
+        </div>
+        
+        <!-- Image Content -->
+        <div class="lg:col-span-5 w-full">
+            <div class="w-full aspect-[3/4] rounded-2xl overflow-hidden">
+                <img src="Assets/about/hk.jpg" alt="Portrait" class="w-full h-full object-cover">
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Section -->
+    <section class="bg-black text-white pt-24 pb-16 px-6 text-center">
+        <h2 class="text-3xl md:text-4xl lg:text-5xl max-w-5xl mx-auto leading-tight font-medium tracking-tight">
+            When I’m not designing, I’m exploring ideas, observing people, and finding inspiration in everyday moments
+        </h2>
+    </section>
+
+    <!-- Banner Image -->
+    <div class="w-full bg-black flex justify-center pb-24">
+        <img src="Assets/about/about.webp" alt="Sky Banner" class="w-full max-w-screen-2xl object-cover h-[300px] md:h-[500px]">
+    </div>
+
+    <!-- Experience Section -->
+    <section class="bg-black text-white py-16 px-6 md:px-12">
+        <div class="max-w-screen-xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24">
+            <div class="lg:col-span-5">
+                <h2 class="text-3xl md:text-4xl font-medium tracking-tight sticky top-24">What I've been doing</h2>
+            </div>
+            
+            <div class="lg:col-span-7 flex flex-col gap-6">
+                
+                <!-- Accordion Item 1 -->
+                <div class="border-b border-gray-800 pb-6">
+                    <button class="w-full flex justify-between items-center text-left py-4 group" onclick="toggleAccordion('acc1', 'icon1')">
+                        <h3 class="text-xl md:text-2xl font-medium text-gray-200 group-hover:text-white transition-colors">UI/UX Designer @Soft Suave Technologies, Bangalore</h3>
+                        <span id="icon1" class="text-2xl font-light text-gray-500 transition-transform duration-300 transform">+</span>
+                    </button>
+                    <div id="acc1" class="accordion-content">
+                        <p class="text-gray-400 text-lg leading-relaxed mt-2 pb-4">
+                           Designing user-centric web and mobile applications, focusing on intuitive interfaces, scalable systems, and seamless user experiences across modern digital products.
+                        </p>
+                    </div>
+                </div>
+
+                 <!-- Accordion Item 2 -->
+                <div class="border-b border-gray-800 pb-6">
+                    <button class="w-full flex justify-between items-center text-left py-4 group" onclick="toggleAccordion('acc3', 'icon3')">
+                        <h3 class="text-xl md:text-2xl font-medium text-gray-200 group-hover:text-white transition-colors">UI/UX Designer @Freelancer, Israel</h3>
+                        <span id="icon3" class="text-2xl font-light text-gray-500 transition-transform duration-300 transform">+</span>
+                    </button>
+                    <div id="acc3" class="accordion-content">
+                        <p class="text-gray-400 text-lg leading-relaxed mt-2 pb-4">
+                            Designed visual assets, branding materials, and digital creatives, building a strong foundation in visual storytelling and design fundamentals.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Accordion Item 3 -->
+                <div class="border-b border-gray-800 pb-6">
+                    <button class="w-full flex justify-between items-center text-left py-4 group" onclick="toggleAccordion('acc2', 'icon2')">
+                        <h3 class="text-xl md:text-2xl font-medium text-gray-200 group-hover:text-white transition-colors">UI/UX & Visual Designer @Ultrapro Blockchain Tech Pvt Ltd</h3>
+                        <span id="icon2" class="text-2xl font-light text-gray-500 transition-transform duration-300 transform">+</span>
+                    </button>
+                    <div id="acc2" class="accordion-content">
+                        <p class="text-gray-400 text-lg leading-relaxed mt-2 pb-4">
+                            Led end-to-end design for web and mobile platforms, creating dashboards, user flows, and high-fidelity UI for blockchain and AI-based products, improving user engagement and usability.
+                        </p>
+                    </div>
+                </div>
+
+                 <!-- Accordion Item 4 -->
+                <div class="border-b border-gray-800 pb-6">
+                    <button class="w-full flex justify-between items-center text-left py-4 group" onclick="toggleAccordion('acc3', 'icon3')">
+                        <h3 class="text-xl md:text-2xl font-medium text-gray-200 group-hover:text-white transition-colors">UI/UX Designer @Lemuriya, Guyana, South America</h3>
+                        <span id="icon3" class="text-2xl font-light text-gray-500 transition-transform duration-300 transform">+</span>
+                    </button>
+                    <div id="acc3" class="accordion-content">
+                        <p class="text-gray-400 text-lg leading-relaxed mt-2 pb-4">
+                            Designed visual assets, branding materials, and digital creatives, building a strong foundation in visual storytelling and design fundamentals.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Accordion Item 5 -->
+                <div class="border-b border-gray-800 pb-6">
+                    <button class="w-full flex justify-between items-center text-left py-4 group" onclick="toggleAccordion('acc3', 'icon3')">
+                        <h3 class="text-xl md:text-2xl font-medium text-gray-200 group-hover:text-white transition-colors">Graphic & UI Designer @V7lancers Technopark</h3>
+                        <span id="icon3" class="text-2xl font-light text-gray-500 transition-transform duration-300 transform">+</span>
+                    </button>
+                    <div id="acc3" class="accordion-content">
+                        <p class="text-gray-400 text-lg leading-relaxed mt-2 pb-4">
+                            Designed visual assets, branding materials, and digital creatives, building a strong foundation in visual storytelling and design fundamentals.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="max-w-screen-xl mx-auto px-6 md:px-12 py-16">
+        <h2 class="text-2xl md:text-3xl font-light text-gray-500 mb-12">Leveling Up with Certifications</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+            <!-- Project 1 -->
+            <a href="#" class="group block cursor-pointer">
+                <div class="w-full aspect-[4/3] rounded-xl overflow-hidden mb-6 border border-gray-200">
+                    <img src="Assets/about/UX Design.jpg" alt="Scene Project" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                </div>
+                <div class="flex justify-between items-center">
+                    <h3 class="text-2xl font-light">Google UX Design Professional Certificate</h3>
+                    <span class="text-2xl transform origin-center -rotate-45 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">→</span>
+                </div>
+            </a>
+
+            <!-- Project 2 -->
+            <a href="#" class="group block cursor-pointer">
+                <div class="w-full aspect-[4/3] rounded-xl overflow-hidden mb-6 border border-gray-200">
+                    <img src="Assets/about/portfoli-img-5.jpg" alt="Bud.Ai Project" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                </div>
+                <div class="flex justify-between items-center">
+                    <h3 class="text-2xl font-light">Master Mobile and Web Design, UI/UX Design</h3>
+                    <span class="text-2xl transform origin-center -rotate-45 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">→</span>
+                </div>
+            </a>
+
+            <a target="_blank" href="https://drive.google.com/file/d/16_VhoBVNEhYWIecKq-TxkebIdt-y0arr/view" class="group block cursor-pointer">
+                <div class="w-full aspect-[4/3] rounded-xl overflow-hidden mb-6 border border-gray-200">
+                    <img src="Assets/about/fullstack.jpg" alt="Bud.Ai Project" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                </div>
+                <div class="flex justify-between items-center">
+                    <h3 class="text-2xl font-light">MERN Stack Certification | Full Stack ReactJS, NodeJS, MongoDB</h3>
+                    <span class="text-2xl transform origin-center -rotate-45 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">→</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white px-6 py-16 md:py-32 reveal mt-10">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 items-start">
+            
+            <!-- Column 1: Big Text -->
+            <div class="lg:col-span-6 md:col-span-2">
+                <h2 class="font-serif italic text-5xl md:text-6xl text-[#e2e1fc] leading-tight mb-4">
+                    Let's ✧ make <br> something ✺ <br> wonderful
+                </h2>
+                <p class="text-[#e2e1fc]/70 text-sm tracking-widest mt-8 font-display">PORTFOLIO</p>
+            </div>
+
+            <!-- Column 2: Contact Info -->
+            <div class="lg:col-span-4 flex flex-col gap-8 font-display">
+                <div>
+                    <p class="text-gray-400 text-sm uppercase tracking-wider mb-2">Reach out to me</p>
+                    <a href="mailto:harshankrishdev@gmail.com" class="text-xl md:text-2xl underline hover:text-blue-400 transition-colors break-all">
+                        harshankrishdev@gmail.com
+                    </a>
+                </div>
+                <div>
+                    <p class="text-gray-400 text-sm uppercase tracking-wider mb-4">Find me on</p>
+                    <div class="flex gap-4">
+                        <!-- LinkedIn -->
+                        <a href="https://www.linkedin.com/in/harshankrishna-k-v" target="_blank" class="bg-white/10 p-3 rounded-full hover:bg-blue-600 transition-colors">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M 7.411 20.03 L 7.411 9.234 L 3.767 9.234 L 3.767 20.03 L 7.411 20.03 Z M 5.589 7.76 C 6.859 7.76 7.65 6.931 7.65 5.895 C 7.627 4.836 6.859 4.03 5.613 4.03 C 4.366 4.03 3.551 4.836 3.551 5.895 C 3.551 6.931 4.342 7.76 5.565 7.76 L 5.589 7.76 Z M 9.427 20.03 L 13.071 20.03 L 13.071 14.001 C 13.071 13.678 13.095 13.356 13.191 13.126 C 13.455 12.481 14.054 11.813 15.061 11.813 C 16.38 11.813 16.907 12.803 16.907 14.255 L 16.907 20.03 L 20.551 20.03 L 20.551 13.84 C 20.551 10.524 18.753 8.981 16.356 8.981 C 14.39 8.981 13.527 10.063 13.047 10.799 L 13.071 10.799 L 13.071 9.234 L 9.427 9.234 C 9.475 10.247 9.427 20.03 9.427 20.03 Z"></path></svg>
+                        </a>
+                        <!-- Behance -->
+                        <a href="https://www.behance.net/harshankrishdev" target="_blank" class="bg-white/10 p-3 rounded-full hover:bg-blue-600 transition-colors">
+                           <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M22 7h-7v2h7V7zm-11.5 5c-1.1 0-2.1.2-2.1 1.4 0 1 .8 1.4 2.1 1.4h1.9v-2.8h-1.9zM22 13.5c0-3-2.3-3.8-4.3-3.8-3.1 0-4.8 2.2-4.8 5.1 0 3.1 2.1 5.2 5.1 5.2 2.3 0 4.1-1.1 4.7-2.9h-2.1c-.3.6-1.1 1-2.4 1-1.7 0-2.5-1-2.6-2.2h7.1v-2.4zm-4.3-1.6c1.1 0 1.9.5 2 1.8h-4.1c.1-1.4.9-1.8 2.1-1.8zM4.1 17.5h3.4c2.2 0 4-1.1 4-3.1 0-1.5-1.1-2.4-2.3-2.7.9-.3 1.8-1.2 1.8-2.4 0-1.9-1.5-2.8-3.6-2.8H4.1v11zm3.1-8.5c1.1 0 1.7.5 1.7 1.4 0 1-.8 1.4-1.8 1.4H6.2V9h1zM6.2 15.4v-3.1h1.1c1.2 0 1.9.5 1.9 1.5 0 1.1-.8 1.6-1.9 1.6H6.2z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Column 3: Footer Navigation -->
+            <div class="lg:col-span-2 flex flex-col gap-4 text-lg font-display">
+                <a href="index.html" class="hover:text-blue-400 transition-colors flex items-center justify-between group">Home <span class="text-sm opacity-50 group-hover:opacity-100 transition-opacity">&nearr;</span></a>
+                <a href="Showcase.html" class="hover:text-blue-400 transition-colors flex items-center justify-between group">Showcase <span class="text-sm opacity-50 group-hover:opacity-100 transition-opacity">&nearr;</span></a>
+                <a href="about.html" class="hover:text-blue-400 transition-colors flex items-center justify-between group">About <span class="text-sm opacity-50 group-hover:opacity-100 transition-opacity">&nearr;</span></a>
+            </div>
+            
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Navbar hide/show on scroll logic
+        let lastScrollY = window.scrollY;
+        const navbar = document.getElementById('navbar');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > lastScrollY && window.scrollY > 80) {
+                // Scrolling down past the header
+                navbar.classList.add('-translate-y-full');
+            } else {
+                // Scrolling up
+                navbar.classList.remove('-translate-y-full');
+            }
+            lastScrollY = window.scrollY;
+        });
+
+        // Accordion functionality
+        function toggleAccordion(contentId, iconId) {
+            const content = document.getElementById(contentId);
+            const icon = document.getElementById(iconId);
+            
+            // Toggle open class
+            if (content.classList.contains('open')) {
+                content.classList.remove('open');
+                icon.style.transform = 'rotate(0deg)';
+                icon.innerText = '+';
+            } else {
+                // Close all others first (optional behavior, removed for independent toggles)
+                
+                content.classList.add('open');
+                icon.style.transform = 'rotate(180deg)';
+                icon.innerText = '−';
+            }
+        }
+        
+        // Open the first accordion by default to match visual state
+        document.addEventListener("DOMContentLoaded", () => {
+            toggleAccordion('acc1', 'icon1');
+        });
+    </script>
+   
+</body>
+</html>

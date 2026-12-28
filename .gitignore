@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+.env
+.env*.local
+.vercel
+# local-only database and uploads used during development
+data/local-db.json
+public/uploads
+.playwright-mcp
+_originals

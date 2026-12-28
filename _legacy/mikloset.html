@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" type="image/x-icon" href="assets/favicon.svg">
+    <title>Ragworks - Case Study</title>
+    <meta name="description" content="Turning nature's strategies into actionable artifacts for innovators, designers and researchers.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Figtree:ital,wght@0,300..900;1,300..900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons for simple UI elements -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"DM Sans"', 'sans-serif'],
+                        serif: ['"Libre Baskerville"', 'serif'],
+                        display: ['"Figtree"', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: '#121212',
+                        offwhite: '#f3f3ee',
+                        cardbg: '#f8f8ff'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom scrollbar for a cleaner look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #888; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555; 
+        }
+        .text-balance {
+            text-wrap: balance;
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900 font-sans antialiased selection:bg-blue-200 selection:text-blue-900">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-100 transition-transform duration-300">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 py-4 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="index.html" class="flex items-center gap-2 group font-display font-medium text-[20px] text-black transition-colors">HARSHAN
+                <!-- <div class="w-10 h-10 overflow-hidden rounded-lg group-hover:scale-105 transition-transform">
+                    <img src="https://framerusercontent.com/images/6i3DbwIDof6Tax3uV7v9RHzRtk187f.png" alt="Logo" class="w-full h-full object-cover">
+                </div> -->
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-8 bg-gray-50/50 px-8 py-3 rounded-full border border-gray-100">
+                <a href="works.html" class="font-display font-medium text-[15px] hover:text-blue-600 transition-colors">Work</a>
+                <a href="Showcase.html" class="font-display font-medium text-[15px] text-gray-500 hover:text-blue-600 transition-colors">Showcase</a>
+                <a href="about.html" class="font-display font-medium text-[15px] text-gray-500 hover:text-blue-600 transition-colors">About</a>
+            </div>
+
+            <!-- Resume Button -->
+            <div class="hidden md:flex">
+                <a target="_blank" href="https://drive.google.com/file/d/1on3OLQ4aMNXWcjQmrOX0iL9vAecIQjEW/view" class="flex items-center gap-2 bg-dark text-white px-6 py-3 rounded-full font-medium hover:bg-gray-800 transition-colors shadow-sm hover:shadow-md">
+                    Resume
+                    <i class="ph ph-arrow-up-right"></i>
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="md:hidden text-2xl text-gray-800" id="mobile-menu-btn">
+                <i class="ph ph-list"></i>
+            </button>
+        </div>
+
+         <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-white border-t border-gray-100 px-6 py-4 flex-col gap-4 absolute w-full shadow-xl" id="mobile-menu">
+            <a href="works.html" class="font-display font-medium text-lg text-gray-600">Work</a>
+            <a href="Showcase.html" class="font-display font-medium text-lg text-gray-600">Showcase</a>
+            <a href="about.html" class="font-display font-medium text-lg text-gray-600">About</a>
+            <atarget="_blank" href="https://drive.google.com/file/d/1on3OLQ4aMNXWcjQmrOX0iL9vAecIQjEW/view" class="font-medium text-black mt-2">View Resume <i class="ph ph-arrow-up-right"></i></atarget=>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="w-full bg-gradient-to-b from-[#f4fff3] to-white pt-32 md:pt-48 pb-16 lg:pb-24 text-center">
+            <div class="max-w-4xl mx-auto px-6 lg:px-8">
+                <a target="_blank" href="https://www.mikloset.com/"><h1 class="text-[17px] font-sans text-gray-800 mb-6">mikloset.com</h1></a>
+                <h2 class="font-serif italic text-3xl md:text-4xl lg:text-[42px] leading-[1.4] text-balance mx-auto text-black">
+                    Designing AI-powered wardrobe experiences through personalized fashion discovery<br class="hidden md:block"> and digital closet management.
+                </h2>
+                
+                <div class="flex flex-wrap justify-center gap-4 mt-10">
+                    <span class="bg-[#212020] text-white px-6 py-2.5 rounded-[20px] text-[13px] font-medium tracking-wide">AI Fashion</span>
+                    <span class="bg-[#212020] text-white px-6 py-2.5 rounded-[20px] text-[13px] font-medium tracking-wide">Web App</span>
+                    <span class="bg-[#212020] text-white px-6 py-2.5 rounded-[20px] text-[13px] font-medium tracking-wide">Dashboard</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hero Image -->
+        <section class="max-w-7xl mx-auto px-6 lg:px-8 pb-20">
+            <div>
+                <img src="Assets/Casestudy/Mikloset/mik.webp" alt="Bud AI Dashboard Preview" class="w-full h-auto object-cover object-bottom" style="max-height: 100vh;">
+            </div>
+        </section>
+
+        <!-- Overview Details Grid -->
+        <section class="max-w-7xl mx-auto px-6 lg:px-8 py-16 border-t border-gray-100">
+            <h3 class="font-serif italic text-3xl md:text-4xl text-gray-900 mb-12">Overview</h3>
+
+              <div class="lg:col-span-3 flex flex-col gap-3">
+                    <h4 class="font-semibold text-sm uppercase tracking-wider text-gray-500">Project</h4>
+                    <p class="text-lg md:text-xl text-gray-800 leading-relaxed"> Mikloset AI is a smart digital wardrobe platform designed to help users organize outfits, discover styling combinations, manage clothing collections, and explore fashion inspiration through AI-driven experiences.
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 gap-12 mt-16 lg:gap-8">
+                <!-- Role -->
+                <div class="lg:col-span-2 flex flex-col gap-3">
+                    <h4 class="font-semibold text-sm uppercase tracking-wider text-gray-500">My Role</h4>
+                    <p class="text-lg md:text-xl text-gray-800 leading-relaxed">UI/UX Design, Product Design, Visual Design, Workflow Mapping, Prototyping, and Design Systems.</p>
+                </div>
+                <!-- Outcome -->
+                <div class="lg:col-span-3 flex flex-col gap-3">
+                    <h4 class="font-semibold text-sm uppercase tracking-wider text-gray-500">Outcome</h4>
+                    <p class="text-lg md:text-xl text-gray-800 leading-relaxed">Designed a personalized fashion management platform focused on accessibility, outfit organization, and AI-assisted styling experiences.</p>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mt-16 pt-12 border-t border-gray-100">
+                <div class="flex flex-col gap-2">
+                    <h4 class="font-semibold text-sm uppercase tracking-wider text-gray-500">PRODUCT TYPE</h4>
+                    <p class="text-lg text-gray-800">AI Fashion & Digital Closet Platform</p>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <h4 class="font-semibold text-sm uppercase tracking-wider text-gray-500">DESIGN FOCUS</h4>
+                    <p class="text-lg text-gray-800">Wardrobe management, AI-assisted styling, fashion discovery, and personalized user experiences.</p>
+                </div>
+                <div class="flex flex-col gap-2">
+                    <h4 class="font-semibold text-sm uppercase tracking-wider text-gray-500">OBJECTIVE</h4>
+                    <p class="text-lg text-gray-800 italic">Helping users organize fashion collections, generate outfit combinations, and simplify wardrobe management through intuitive digital experiences.e</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Problem / Context Section -->
+        <section class="relative bg-dark text-white py-16 mt-16 overflow-hidden">
+            <!-- Background Abstract Image -->
+            <div class="absolute inset-0 opacity-20 mix-blend-overlay">
+                <img src="https://framerusercontent.com/images/IaQxsVDyw4R94xCoZQMAQkTHg2239.png" alt="Abstract Background" class="w-full h-full object-cover">
+            </div>
+
+            <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-8">
+                <p class="text-gray-400 text-sm font-semibold tracking-widest uppercase mb-16">Context</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-16 mb-24">
+                    <div>
+                        <h2 class="text-4xl md:text-5xl font-medium leading-tight mb-4">72% of users</h2>
+                        <p class="text-xl md:text-2xl text-gray-300 font-light">struggle to organize clothing collections and create outfit combinations efficiently.</p>
+                    </div>
+                    <div>
+                        <h2 class="text-4xl md:text-5xl font-medium leading-tight mb-4">Less than 35%</h2>
+                        <p class="text-xl md:text-2xl text-gray-300 font-light">of fashion platforms provide personalized and AI-assisted wardrobe management experiences.</p>
+                    </div>
+                </div>
+                <h4 class="text-blue-500 font-bold tracking-wider text-sm uppercase mb-4">The Problem</h4>
+                    <h3 class="text-xl md:text-2xl text-gray-300 font-light mb-10">
+                       Users often waste time organizing wardrobes, searching for outfit combinations, and managing fashion collections across disconnected platforms. Existing fashion applications lack personalization, accessibility, and structured outfit management systems. The challenge was to design an AI-powered digital closet experience that simplifies wardrobe organization while helping users discover personalized fashion combinations through intuitive workflows.
+                    </h3>
+
+                <!-- Problem Statement -->
+                <div class="bg-white text-gray-900 rounded-[2rem] p-10 md:p-12 lg:p-16 shadow-2xl">
+                    <h4 class="text-blue-500 font-bold tracking-wider text-sm uppercase mb-4">The Solution</h4>
+                    <h3 class="text-2xl md:text-3xl lg:text-[32px] font-normal text-gray-900 mb-10">
+                        The platform was designed to simplify wardrobe organization and fashion discovery through AI-assisted experiences, structured closet systems, and intuitive outfit management workflows. The interface focused on creating personalized styling journeys while improving accessibility and visual engagement across the platform.
+                    </h3>
+
+                    <!-- Pain points grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-[#f8f9fc] border border-gray-200 rounded-xl p-8 hover:shadow-md transition-shadow">
+                            <i class="ph ph-arrows-out-simple text-[32px] text-gray-800 mb-6 block"></i>
+                            <h4 class="text-[19px] font-medium text-gray-900 mb-3">AI Outfit Recommendations</h4>
+                            <p class="text-gray-500 text-[14px] leading-relaxed">The system generates personalized outfit suggestions based on wardrobe collections and styling preferences.</p>
+                        </div>
+                        <div class="bg-[#f8f9fc] border border-gray-200 rounded-xl p-8 hover:shadow-md transition-shadow">
+                            <i class="ph ph-activity text-[32px] text-gray-800 mb-6 block"></i>
+                            <h4 class="text-[19px] font-medium text-gray-900 mb-3">Smart Closet Management</h4>
+                            <p class="text-gray-500 text-[14px] leading-relaxed">Users can organize clothing items, curated looks, and collections through structured wardrobe systems.</p>
+                        </div>
+                        <div class="bg-[#f8f9fc] border border-gray-200 rounded-xl p-8 hover:shadow-md transition-shadow">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="text-gray-800 mb-6 block">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <circle cx="8.5" cy="8.5" r="1" fill="currentColor" stroke="none"></circle>
+                                <circle cx="15.5" cy="8.5" r="1" fill="currentColor" stroke="none"></circle>
+                                <circle cx="8.5" cy="15.5" r="1" fill="currentColor" stroke="none"></circle>
+                                <circle cx="15.5" cy="15.5" r="1" fill="currentColor" stroke="none"></circle>
+                                <circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"></circle>
+                            </svg>
+                            <h4 class="text-[19px] font-medium text-gray-900 mb-3">Interactive Styling Experience</h4>
+                            <p class="text-gray-500 text-[14px] leading-relaxed">Drag-and-drop outfit creation helps users explore styling combinations through intuitive visual interactions.</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-16 text-center">
+                        <div class="mt-8">
+                            <img src="Assets/Casestudy/Mikloset/ai.webp" alt="Gap Diagram" class="max-w-full mx-auto h-auto mix-blend-multiply">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Solution Question -->
+        <section class="max-w-5xl mx-auto px-6 lg:px-8 py-16 text-center">
+            <h4 class="text-blue-600 font-display font-bold tracking-widest text-sm uppercase mb-8">So we asked ourselves...</h4>
+            <h2 class="text-3xl md:text-4xl lg:text-5xl font-light text-gray-900 leading-tight text-balance">
+                How can we simplify wardrobe management and create personalized fashion experiences through AI-driven digital interactions?
+            </h2>
+        </section>
+
+        <!-- Hero Video Section -->
+        <section class="max-w-7xl mx-auto px-6 lg:px-8 pb-24">
+            <div class="w-full max-w-6xl mx-auto">
+                <img src="./Assets/Casestudy/Mikloset/mk.webp" alt="landing" class="w-full h-auto">
+            </div>
+        </section>
+
+        <!-- Product Interface Showcase -->
+        <section class="max-w-7xl mx-auto px-6 lg:px-8 pb-24 text-center">
+            <h2 class="text-3xl md:text-4xl lg:text-[34px] font-light text-gray-900 mb-12 md:mb-16 text-balance mx-auto">
+                Creating Personalized Outfit Experiences Through Interactive Digital Styling
+            </h2>
+            <div class="w-full max-w-6xl mx-auto">
+                <img src="Assets/Casestudy/Mikloset/dress.webp" alt="Bud AI Feature Annotations" class="w-full h-auto">
+            </div>
+        </section>
+
+        <!-- Potential Impact -->
+        <section class="bg-[#1c1c1c] text-white py-16">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8 text-center">
+                <p class="text-gray-400 text-sm font-semibold tracking-widest uppercase mb-16">Potential Impact</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-[#2a2a2a] border border-gray-700/50 rounded-2xl p-10 flex flex-col justify-center items-center gap-4 hover:bg-[#333] transition-colors">
+                        <h3 class="text-5xl md:text-6xl font-medium text-blue-400">20%</h3>
+                        <p class="text-gray-300 text-lg">Reduction in wardrobe organization time</p>
+                    </div>
+                    <div class="bg-[#2a2a2a] border border-gray-700/50 rounded-2xl p-10 flex flex-col justify-center items-center gap-4 hover:bg-[#333] transition-colors">
+                        <h3 class="text-5xl md:text-6xl font-medium text-purple-400">25-50%</h3>
+                        <p class="text-gray-300 text-lg">Faster outfit discovery and styling workflows</p>
+                    </div>
+                    <div class="bg-[#2a2a2a] border border-gray-700/50 rounded-2xl p-10 flex flex-col justify-center items-center gap-4 hover:bg-[#333] transition-colors">
+                        <h3 class="text-5xl md:text-6xl font-medium text-green-400">2x</h3>
+                        <p class="text-gray-300 text-lg">Improved engagement through personalized fashion experiences</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="max-w-7xl mx-auto px-6 lg:px-8 py-16">
+            <h4 class="text-blue-600 font-display font-bold tracking-widest text-sm uppercase mb-16">How it works</h4>
+            
+            <div class="space-y-24">
+                <!-- Feature 1 -->
+                <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+                    <div class="lg:w-1/3">
+                        <h3 class="text-2xl md:text-3xl font-light text-gray-900 leading-snug">
+                            <b>Add Items to Closet</b><br>Users can upload clothing items through receipts, photos, or online imports, allowing the system to organize and categorize fashion collections automatically. 
+                        </h3>
+                    </div>
+                    <div class="lg:w-2/3 rounded-[2rem] p-4 md:p-8 flex items-center justify-center overflow-hidden">
+                        <img src="Assets/Casestudy/Mikloset/ai.webp" alt="Workspace UI" class="rounded-xl w-full h-auto shadow-lg">
+                    </div>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="flex flex-col lg:flex-row-reverse items-center gap-12 lg:gap-20">
+                    <div class="lg:w-1/3">
+                        <h3 class="text-2xl md:text-3xl font-light text-gray-900 leading-snug">
+                            <b>Drag & Drop Styling Experience</b><br>The AI system generates personalized outfit combinations based on wardrobe collections, styling preferences, and curated fashion suggestions.
+                        </h3>
+                    </div>
+                   <div class="lg:w-2/3 rounded-[2rem] p-4 md:p-8 flex items-center justify-center overflow-hidden">
+                        <img src="Assets/Casestudy/Mikloset/dress.webp" alt="Workspace UI" class="rounded-xl w-full h-auto shadow-lg">
+                    </div>
+                </div>
+
+                  <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+                    <div class="lg:w-1/3">
+                        <h3 class="text-2xl md:text-3xl font-light text-gray-900 leading-snug">
+                            <b>Wardrobe Dashboard</b><br>The dashboard provides organized access to saved outfits, curated collections, wardrobe categories, and styling recommendations through a clean and accessible interface.
+                        </h3>
+                    </div>
+                    <div class="lg:w-2/3 rounded-[2rem] p-4 md:p-8 flex items-center justify-center overflow-hidden">
+                        <img src="Assets/Casestudy/Mikloset/dash.webp" alt="Workspace UI" class="rounded-xl w-full h-auto shadow-lg">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process Details -->
+        <section class="max-w-7xl mx-auto px-6 lg:px-8 py-16">
+            <h4 class="text-blue-600 font-display font-bold tracking-widest text-sm uppercase mb-16 text-center">Process</h4>
+            
+            <div class="space-y-32">
+                <!-- Step 1 -->
+                <div class="text-center max-w-4xl mx-auto">
+                    <h3 class="text-3xl font-light text-gray-900 mb-4">Designing Personalized Fashion Experiences Through AI-Driven Closet Management</h3>
+                    <p class="text-gray-500 mb-12">Creating intuitive wardrobe workflows focused on outfit organization, personalized recommendations, and seamless digital fashion interactions.</p>
+                    <div>
+                        <img src="Assets/Casestudy/Ragworks/img4.webp" alt="Problem Solving Flow" class="w-full h-auto">
+                    </div>
+                    <div>
+                        <img src="Assets/Casestudy/Mikloset/Screenshot 2026-06-02 201549.png" alt="Problem Solving Flow" class="w-full h-auto">
+                    </div>
+                    <div>
+                        <img src="Assets/Casestudy/Mikloset/lines.webp" alt="Problem Solving Flow" class="w-full h-auto">
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="text-center max-w-5xl mx-auto">
+                    <h3 class="text-3xl font-light text-gray-900 mb-4">Before Login vs After Login Dashboard</h3>
+                    <p class="text-gray-500 mb-12">Comparing the onboarding experience with the personalized AI-powered wardrobe management and styling workspace after user authentication.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <img src="Assets/Casestudy/Mikloset/login.webp" alt="Archetype 1" class="rounded-3xl w-full h-80 shadow-lg border border-gray-100">
+                        <img src="Assets/Casestudy/Mikloset/wom.webp" alt="Archetype 2" class="rounded-3xl w-full h-auto shadow-lg border border-gray-100">
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="text-center max-w-4xl mx-auto">
+                    <h3 class="text-3xl font-light text-gray-900 mb-4">Key User Insights & Research Findings</h3>
+                    <p class="text-gray-500 mb-12">Understanding the major fashion management challenges that shaped the overall AI-powered wardrobe experience.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
+                        <div class="bg-gray-50 border border-gray-200 p-8 rounded-2xl">
+                            <i class="ph ph-lightbulb text-3xl text-amber-500 mb-4"></i>
+                            <h4 class="text-lg font-medium mb-2">Unorganized Wardrobe Experience</h4>
+                            <p class="text-gray-500 text-sm leading-relaxed italic">"Users struggled to manage clothing collections and create outfit combinations efficiently."</p>
+                        </div>
+                        <div class="bg-gray-50 border border-gray-200 p-8 rounded-2xl">
+                            <i class="ph ph-leaf text-3xl text-green-500 mb-4"></i>
+                            <h4 class="text-lg font-medium mb-2">Limited Styling Personalization</h4>
+                            <p class="text-gray-500 text-sm leading-relaxed italic">Existing fashion platforms lacked personalized recommendations and curated outfit experiences.</p>
+                        </div>
+                        <div class="bg-gray-50 border border-gray-200 p-8 rounded-2xl">
+                            <i class="ph ph-cube text-3xl text-blue-500 mb-4"></i>
+                            <h4 class="text-lg font-medium mb-2">Complex Fashion Discovery</h4>
+                            <p class="text-gray-500 text-sm leading-relaxed italic">"Users found it difficult to explore styling inspiration and organize wardrobe workflows seamlessly."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- User Story in Action (Dark Section) -->
+        <section class="bg-dark text-white py-16">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <p class="text-gray-400 text-sm font-semibold tracking-widest uppercase mb-6">Mikloset</p>
+                     <div class="w-24 h-24 mx-auto mb-8 rounded-full overflow-hidden border-4 border-gray-700">
+                        <!-- Profile Video representation -->
+                       <img src="Assets/Casestudy/Mikloset/logo.png" alt="payslate" class="w-full h-full">
+                    </div>
+                    <h3 class="text-2xl md:text-3xl font-light text-balance max-w-3xl mx-auto">
+                        User Story: A fashion enthusiast organizing outfits, exploring personalized styling, and managing digital wardrobe collections through AI-powered experiences.
+                    </h3>
+                </div>
+
+                <!-- Features Showcase -->
+                <div class="space-y-16">
+                    <!-- Showcase 1 -->
+                    <div class="flex flex-col md:flex-row items-center gap-12 bg-[#1a1a1a] rounded-[2rem] p-8 lg:p-12 border border-gray-800">
+                        <div class="md:w-1/3">
+                            <h4 class="text-2xl font-light mb-4 text-white">Smart Closet Onboarding</h4>
+                            <p class="text-gray-400 leading-relaxed">Users can seamlessly upload clothing items through receipts, photos, or store imports to build a personalized AI-powered digital wardrobe experience.</p>
+                        </div>
+                       <div class="md:w-2/3 bg-black rounded-2xl overflow-hidden border border-gray-800">
+                            <img src="Assets/Casestudy/Mikloset/ai.webp" alt="Problem Solving Flow" class="w-full h-auto">
+                        </div>
+                    </div>
+
+                    <!-- Showcase 2 -->
+                    <div class="flex flex-col md:flex-row-reverse items-center gap-12 bg-[#1a1a1a] rounded-[2rem] p-8 lg:p-12 border border-gray-800">
+                        <div class="md:w-1/3">
+                            <h4 class="text-2xl font-light mb-4 text-white">Personalized Outfit Curation</h4>
+                            <p class="text-gray-400 leading-relaxed">Users can organize curated looks, explore styling categories, and manage outfit collections through an AI-powered wardrobe dashboard experience.</p>
+                        </div>
+                       <div class="md:w-2/3 bg-black rounded-2xl overflow-hidden border border-gray-800">
+                            <img src="Assets/Casestudy/Mikloset/dash.webp" alt="Problem Solving Flow" class="w-full h-auto">
+                        </div>
+                    </div>
+
+                    <!-- Showcase 3 -->
+                    <div class="flex flex-col md:flex-row items-center gap-12 bg-[#1a1a1a] rounded-[2rem] p-8 lg:p-12 border border-gray-800">
+                        <div class="md:w-1/3">
+                            <h4 class="text-2xl font-light mb-4 text-white">Personalized Fashion Profiles</h4>
+                            <p class="text-gray-400 leading-relaxed">Users can organize curated outfit categories, manage styling collections, and showcase personalized fashion identities through an AI-powered wardrobe profile experience.</p>
+                        </div>
+                        <div class="md:w-2/3 bg-black rounded-2xl overflow-hidden border border-gray-800">
+                            <img src="Assets/Casestudy/Mikloset/profile.jpg" alt="Problem Solving Flow" class="w-full h-auto">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-16">
+                     <img src="Assets/Casestudy/Mikloset/mock.webp" alt="App Dashboard Mockup" class="w-full h-auto rounded-[2rem] border border-gray-800">
+                </div>
+            </div>
+        </section>
+
+        <!-- Learnings -->
+        <section class="max-w-7xl mx-auto px-6 lg:px-8 py-16 border-b border-gray-100">
+            <h3 class="text-3xl md:text-4xl font-light text-gray-900 mb-16 text-center">Learnings &amp; Takeaways</h3>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white border border-gray-200 rounded-[2rem] p-10 hover:-translate-y-1 transition-transform shadow-sm hover:shadow-xl">
+                    <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center mb-6">
+                        <i class="ph ph-clock text-2xl text-gray-700"></i>
+                    </div>
+                    <h4 class="text-xl font-medium mb-4 text-gray-900">Designing Personalized Experiences</h4>
+                    <p class="text-gray-500 leading-relaxed">Building AI-driven fashion systems requires balancing personalization with accessible and intuitive interactions.</p>
+                </div>
+
+                <div class="bg-white border border-gray-200 rounded-[2rem] p-10 hover:-translate-y-1 transition-transform shadow-sm hover:shadow-xl">
+                    <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center mb-6">
+                        <i class="ph ph-arrows-clockwise text-2xl text-gray-700"></i>
+                    </div>
+                    <h4 class="text-xl font-medium mb-4 text-gray-900">Simplifying Fashion Workflows</h4>
+                    <p class="text-gray-500 leading-relaxed">Structured wardrobe systems and visual organization significantly improved outfit management experiences.</p>
+                </div>
+
+                <div class="bg-white border border-gray-200 rounded-[2rem] p-10 hover:-translate-y-1 transition-transform shadow-sm hover:shadow-xl">
+                    <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center mb-6">
+                        <i class="ph ph-magic-wand text-2xl text-gray-700"></i>
+                    </div>
+                    <h4 class="text-xl font-medium mb-4 text-gray-900">AI in Everyday Lifestyle Products</h4>
+                    <p class="text-gray-500 leading-relaxed">AI-assisted recommendations can transform routine fashion decisions into engaging and personalized digital experiences.</p>
+                </div>
+            </div>
+
+            <!-- Back to top -->
+            <div class="mt-20 text-center">
+                <a href="#" class="inline-flex items-center gap-2 text-xl border-b border-gray-900 pb-1 hover:text-blue-600 hover:border-blue-600 transition-colors">
+                    <i class="ph ph-arrow-up"></i> Back to the top
+                </a>
+            </div>
+        </section>
+
+        <!-- Other Projects -->
+        <section class="bg-black py-16">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <h3 class="text-3xl text-gray-400 font-light mb-16">Other Projects</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Project 1 -->
+                    <a href="payslate.html" class="group block relative rounded-[2rem] overflow-hidden border border-gray-800 aspect-[4/3] md:aspect-auto">
+                        <img src="Assets/Casestudy/Payslate/pay.jpg" alt="Scene Project" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-8 lg:p-12">
+                            <div class="flex items-end justify-between">
+                                <h4 class="text-white text-2xl font-light">Payslate Money Management App</h4>
+                                <div class="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white group-hover:bg-white group-hover:text-black transition-colors">
+                                    <i class="ph ph-arrow-up-right text-xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- Project 2 -->
+                    <a href="ragworks.html" class="group block relative rounded-[2rem] overflow-hidden border border-gray-800 aspect-[4/3] md:aspect-auto">
+                        <img src="Assets/Casestudy/Ragworks/mockup.webp" alt="Kodiak Project" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-8 lg:p-12">
+                            <div class="flex items-end justify-between">
+                                <h4 class="text-white text-2xl font-light">Ragworks AI Agentic Dashboard</h4>
+                                <div class="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white group-hover:bg-white group-hover:text-black transition-colors">
+                                    <i class="ph ph-arrow-up-right text-xl"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white px-6 py-16 md:py-32 reveal">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8 items-start">
+            
+            <!-- Column 1: Big Text -->
+            <div class="lg:col-span-6 md:col-span-2">
+                <h2 class="font-serif italic text-5xl md:text-6xl text-[#e2e1fc] leading-tight mb-4">
+                    Let's ✧ make <br> something ✺ <br> wonderful
+                </h2>
+                <p class="text-[#e2e1fc]/70 text-sm tracking-widest mt-8 font-display">PORTFOLIO</p>
+            </div>
+
+            <!-- Column 2: Contact Info -->
+            <div class="lg:col-span-4 flex flex-col gap-8 font-display">
+                <div>
+                    <p class="text-gray-400 text-sm uppercase tracking-wider mb-2">Reach out to me</p>
+                    <a href="mailto:harshankrishdev@gmail.com" class="text-xl md:text-2xl underline hover:text-blue-400 transition-colors break-all">
+                        harshankrishdev@gmail.com
+                    </a>
+                </div>
+                <div>
+                    <p class="text-gray-400 text-sm uppercase tracking-wider mb-4">Find me on</p>
+                    <div class="flex gap-4">
+                        <!-- LinkedIn -->
+                        <a href="https://www.linkedin.com/in/harshankrishna-k-v" target="_blank" class="bg-white/10 p-3 rounded-full hover:bg-blue-600 transition-colors">
+                            <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M 7.411 20.03 L 7.411 9.234 L 3.767 9.234 L 3.767 20.03 L 7.411 20.03 Z M 5.589 7.76 C 6.859 7.76 7.65 6.931 7.65 5.895 C 7.627 4.836 6.859 4.03 5.613 4.03 C 4.366 4.03 3.551 4.836 3.551 5.895 C 3.551 6.931 4.342 7.76 5.565 7.76 L 5.589 7.76 Z M 9.427 20.03 L 13.071 20.03 L 13.071 14.001 C 13.071 13.678 13.095 13.356 13.191 13.126 C 13.455 12.481 14.054 11.813 15.061 11.813 C 16.38 11.813 16.907 12.803 16.907 14.255 L 16.907 20.03 L 20.551 20.03 L 20.551 13.84 C 20.551 10.524 18.753 8.981 16.356 8.981 C 14.39 8.981 13.527 10.063 13.047 10.799 L 13.071 10.799 L 13.071 9.234 L 9.427 9.234 C 9.475 10.247 9.427 20.03 9.427 20.03 Z"></path></svg>
+                        </a>
+                        <!-- Behance -->
+                        <a href="https://www.behance.net/harshankrishdev" target="_blank" class="bg-white/10 p-3 rounded-full hover:bg-blue-600 transition-colors">
+                           <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24"><path d="M22 7h-7v2h7V7zm-11.5 5c-1.1 0-2.1.2-2.1 1.4 0 1 .8 1.4 2.1 1.4h1.9v-2.8h-1.9zM22 13.5c0-3-2.3-3.8-4.3-3.8-3.1 0-4.8 2.2-4.8 5.1 0 3.1 2.1 5.2 5.1 5.2 2.3 0 4.1-1.1 4.7-2.9h-2.1c-.3.6-1.1 1-2.4 1-1.7 0-2.5-1-2.6-2.2h7.1v-2.4zm-4.3-1.6c1.1 0 1.9.5 2 1.8h-4.1c.1-1.4.9-1.8 2.1-1.8zM4.1 17.5h3.4c2.2 0 4-1.1 4-3.1 0-1.5-1.1-2.4-2.3-2.7.9-.3 1.8-1.2 1.8-2.4 0-1.9-1.5-2.8-3.6-2.8H4.1v11zm3.1-8.5c1.1 0 1.7.5 1.7 1.4 0 1-.8 1.4-1.8 1.4H6.2V9h1zM6.2 15.4v-3.1h1.1c1.2 0 1.9.5 1.9 1.5 0 1.1-.8 1.6-1.9 1.6H6.2z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Column 3: Footer Navigation -->
+            <div class="lg:col-span-2 flex flex-col gap-4 text-lg font-display">
+                <a href="index.html" class="hover:text-blue-400 transition-colors flex items-center justify-between group">Home <span class="text-sm opacity-50 group-hover:opacity-100 transition-opacity">&nearr;</span></a>
+                <a href="Showcase.html" class="hover:text-blue-400 transition-colors flex items-center justify-between group">Showcase <span class="text-sm opacity-50 group-hover:opacity-100 transition-opacity">&nearr;</span></a>
+                <a href="about.html" class="hover:text-blue-400 transition-colors flex items-center justify-between group">About <span class="text-sm opacity-50 group-hover:opacity-100 transition-opacity">&nearr;</span></a>
+            </div>
+            
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        // Mobile Menu Toggle Logic
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+            
+            // Toggle icon
+            const icon = menuBtn.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.classList.remove('ph-x');
+                icon.classList.add('ph-list');
+            } else {
+                icon.classList.remove('ph-list');
+                icon.classList.add('ph-x');
+            }
+        });
+
+        // Close menu on link click
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+                menuBtn.querySelector('i').classList.remove('ph-x');
+                menuBtn.querySelector('i').classList.add('ph-list');
+            });
+        });
+
+        // Navbar Hide/Show on Scroll Logic
+        let lastScrollY = window.scrollY;
+        const navbar = document.getElementById('navbar');
+
+        window.addEventListener('scroll', () => {
+            const currentScrollY = window.scrollY;
+            
+            // Hide navbar if scrolling down and past 80px
+            if (currentScrollY > lastScrollY && currentScrollY > 80) {
+                navbar.classList.add('-translate-y-full');
+            } 
+            // Show navbar if scrolling up or near the top
+            else {
+                navbar.classList.remove('-translate-y-full');
+            }
+            
+            lastScrollY = currentScrollY;
+        });
+    </script>
+</body>
+</html>
