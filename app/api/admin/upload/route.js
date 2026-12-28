@@ -1,15 +1,24 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { handleUpload } from '@vercel/blob/client';
+import { issueSignedToken } from '@vercel/blob';
+import { handleUpload, handleUploadPresigned } from '@vercel/blob/client';
 import { adminRoute } from '@/lib/api';
 import { isAdmin } from '@/lib/auth';
 
-const blobEnabled = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN);
+// Vercel Blob stores come in two flavours:
+// - newer stores: BLOB_STORE_ID (+ Vercel's built-in OIDC login) -> presigned uploads
+// - older stores: BLOB_READ_WRITE_TOKEN                          -> client-token uploads
+const presignedEnabled = () => Boolean(process.env.BLOB_STORE_ID) && Boolean(process.env.VERCEL);
+const tokenEnabled = () => Boolean(process.env.BLOB_READ_WRITE_TOKEN);
 const localEnabled = () => !process.env.VERCEL;
+
+const ALLOWED_TYPES = ['image/*', 'video/*', 'application/pdf'];
+const MAX_BYTES = 500 * 1024 * 1024;
 
 // Tells the admin UI how to upload.
 export const GET = adminRoute(async () => {
-  return Response.json({ mode: blobEnabled() ? 'blob' : localEnabled() ? 'local' : 'none' });
+  const mode = presignedEnabled() ? 'blob-presigned' : tokenEnabled() ? 'blob' : localEnabled() ? 'local' : 'none';
+  return Response.json({ mode });
 });
 
 export async function POST(request) {
@@ -30,24 +39,44 @@ export async function POST(request) {
     return Response.json({ url: `/uploads/${name}` });
   }
 
-  // Vercel Blob client upload: the browser uploads directly (no size limit from the function).
+  // Vercel Blob: the browser uploads straight to Blob storage (no size limit from the function).
   try {
     const body = await request.json();
+
+    if (body?.type === 'blob.generate-presigned-url') {
+      const result = await handleUploadPresigned({
+        body,
+        request,
+        getSignedToken: async (pathname) => {
+          if (!(await isAdmin())) throw new Error('Not signed in');
+          const token = await issueSignedToken({
+            pathname,
+            operations: ['put'],
+            allowedContentTypes: ALLOWED_TYPES,
+            maximumSizeInBytes: MAX_BYTES,
+            validUntil: Date.now() + 15 * 60 * 1000,
+          });
+          return {
+            token,
+            urlOptions: { allowedContentTypes: ALLOWED_TYPES, maximumSizeInBytes: MAX_BYTES, addRandomSuffix: true },
+          };
+        },
+      });
+      return Response.json(result);
+    }
+
     const result = await handleUpload({
       body,
       request,
       onBeforeGenerateToken: async () => {
         if (!(await isAdmin())) throw new Error('Not signed in');
-        return {
-          allowedContentTypes: ['image/*', 'video/*', 'application/pdf'],
-          maximumSizeInBytes: 500 * 1024 * 1024,
-          addRandomSuffix: true,
-        };
+        return { allowedContentTypes: ALLOWED_TYPES, maximumSizeInBytes: MAX_BYTES, addRandomSuffix: true };
       },
       onUploadCompleted: async () => {},
     });
     return Response.json(result);
   } catch (err) {
+    console.error('Upload failed:', err);
     return Response.json({ error: err.message }, { status: 400 });
   }
 }

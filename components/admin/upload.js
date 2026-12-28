@@ -1,6 +1,6 @@
 'use client';
 
-import { upload } from '@vercel/blob/client';
+import { upload, uploadPresigned } from '@vercel/blob/client';
 
 let modePromise;
 function getMode() {
@@ -12,9 +12,14 @@ function getMode() {
 // Vercel Blob in production (direct browser upload, large videos OK), public/uploads locally.
 export async function uploadFile(file) {
   const mode = await getMode();
+  const safe = file.name.replace(/[^a-zA-Z0-9._-]+/g, '-');
+  const options = { access: 'public', handleUploadUrl: '/api/admin/upload' };
+  if (mode === 'blob-presigned') {
+    const blob = await uploadPresigned(`portfolio/${safe}`, file, options);
+    return blob.url;
+  }
   if (mode === 'blob') {
-    const safe = file.name.replace(/[^a-zA-Z0-9._-]+/g, '-');
-    const blob = await upload(`portfolio/${safe}`, file, { access: 'public', handleUploadUrl: '/api/admin/upload' });
+    const blob = await upload(`portfolio/${safe}`, file, { ...options, multipart: file.size > 20 * 1024 * 1024 });
     return blob.url;
   }
   if (mode === 'local') {
